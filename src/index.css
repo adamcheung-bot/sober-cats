@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-pure: #FFFFFF;
+    --accent-yellow: #FFD400;
+    --accent-coral: #FF4D1C;
+    --ink-black: #0D0D0D;
+    --surface-gray: #ECECEC;
+    --accent-sage: #4E7A5B;
+    --line-subtle: #E5E5E5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFFFF;
+    color: #0D0D0D;
+  }
+}
+
+.font-giant {
+  font-family: 'Anton', 'Noto Sans TC', sans-serif;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-label {
+  font-family: 'Space Mono', 'Noto Sans TC', monospace;
+}
+
+/* Pop Editorial crisp card & pill button interactions */
+.pop-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0D0D0D;
+}
+
+.pop-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.pop-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pop-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Hero electric yellow stage floating silhouettes */
+@keyframes float-drift-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(26px, -12px, 0) rotate(12deg);
+  }
+}
+
+@keyframes float-drift-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-24px, 10px, 0) rotate(-14deg);
+  }
+}
+
+@keyframes float-drift-c {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(18px, 14px, 0) rotate(8deg);
+  }
+}
+
+.animate-drift-a {
+  animation: float-drift-a 7s ease-in-out infinite;
+}
+
+.animate-drift-b {
+  animation: float-drift-b 8.5s ease-in-out infinite;
+}
+
+.animate-drift-c {
+  animation: float-drift-c 6.5s ease-in-out infinite;
+}
+
+/* Minimal Double-Line Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D card flip helpers */
+.flip-perspective {
+  perspective: 1100px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Tin 3D lid open animation (double-sided brushed silver hinge) */
+.tin-stage {
+  perspective: 1000px;
+}
+
+.tin-lid {
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition: transform 440ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.tin-lid.is-open {
+  transform: rotateX(118deg) translateY(-2px);
+}
+
+.tin-lid-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tin-lid-inside {
+  transform: rotateX(180deg);
+}
+
+/* Scroll-triggered ear-first -> full cat peek inside WHAT SOBER CATS DO */
+@keyframes peek-ears-stage {
+  0% {
+    transform: translate3d(0, 56px, 0) scale(0.92);
+    opacity: 0;
+  }
+  42% {
+    transform: translate3d(0, 26px, 0) scale(0.97);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-peek-cat {
+  animation: peek-ears-stage 780ms cubic-bezier(0.22, 1.18, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-drift-c,
+  .animate-peek-cat {
+    animation: none;
+  }
+  .flip-inner,
+  .tin-lid,
+  .pop-btn {
+    transition: none;
+  }
+}

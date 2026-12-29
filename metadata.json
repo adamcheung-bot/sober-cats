@@ -1,0 +1,8 @@
+{
+  "name": "醉貓物語 Sober Cats",
+  "description": "醉貓物語（酔い猫物語 / Sober Cats）品牌互動官網 — 美國製造掌心翻蓋小鐵盒草本營養補充膠囊，專為晚餐小酌、品酒會與日常保養設計。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
